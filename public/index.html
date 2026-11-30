@@ -326,6 +326,62 @@
   .foot-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-muted);}
   .foot-bottom .legal-links{display:flex;gap:22px;}
 
+
+  /* SARABAN TICKER + FLOATING AD (do not affect page layout) */
+  .sb-ticker{display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--border);height:44px;overflow:hidden;position:relative;}
+  .sb-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:100%;padding:0 18px;background:#fff;position:relative;z-index:2;box-shadow:8px 0 12px -4px #fff;}
+  .sb-ticker-label img{height:30px;width:auto;}
+  .sb-ticker-label em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);padding:2px 7px;border-radius:4px;}
+  .sb-track{flex:1;overflow:hidden;white-space:nowrap;}
+  .sb-marquee{display:inline-flex;gap:0;animation:sbScroll 38s linear infinite;will-change:transform;}
+  .sb-ticker:hover .sb-marquee{animation-play-state:paused;}
+  .sb-marquee a{display:inline-flex;align-items:center;font-size:13px;color:var(--text);padding-right:56px;}
+  .sb-marquee b{font-weight:600;color:#0f766e;margin-right:8px;}
+  .sb-marquee a::after{content:'\2022';margin-left:56px;color:#1b8f9a;}
+  @keyframes sbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .sb-float{position:fixed;left:20px;bottom:20px;width:300px;z-index:90;background:#0f172a;color:#fff;border-radius:16px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 16px 40px rgba(15,23,42,0.35);overflow:hidden;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .5s ease,opacity .5s ease;}
+  .sb-float.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+  .sb-float-logo{background:#fff;padding:12px;display:flex;justify-content:center;}
+  .sb-float-logo img{height:64px;width:auto;}
+  .sb-float-body{padding:14px 16px 16px;}
+  .sb-float-body small{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);}
+  .sb-float-body h4{font-family:'Fraunces',serif;font-size:16px;line-height:1.3;margin:4px 0 6px;color:#fff;}
+  .sb-float-body p{font-size:12.5px;line-height:1.55;color:rgba(255,255,255,0.7);margin-bottom:12px;}
+  .sb-float-body .btn{padding:8px 16px;font-size:12.5px;border-radius:8px;background:var(--neon-cyan);color:#0f172a;border-color:var(--neon-cyan);}
+  .sb-float-close{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,23,42,0.08);color:#0f172a;font-size:16px;line-height:1;cursor:pointer;}
+  .sb-float-close:hover{background:rgba(15,23,42,0.18);}
+  @media (max-width:600px){
+    .sb-ticker-label em{display:none;}
+    .sb-float{left:12px;right:84px;width:auto;bottom:14px;}
+    .sb-float-logo img{height:48px;}
+    .sb-float-body p{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){.sb-marquee{animation:none !important;}.sb-track{overflow-x:auto;}}
+
+  /* SARABAN AD BANNER */
+  .ad-banner{display:grid;grid-template-columns:320px 1fr;background:#0f172a;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 18px 40px rgba(15,23,42,0.18);position:relative;}
+  .ad-logo-panel{background:#fff;display:flex;align-items:center;justify-content:center;padding:36px 32px;}
+  .ad-logo-panel img{width:100%;max-width:220px;height:auto;object-fit:contain;}
+  .ad-body{padding:40px 44px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;}
+  .ad-tag{position:absolute;top:16px;right:20px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);}
+  .ad-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon-cyan);}
+  .ad-body h3{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1.2;color:#fff;}
+  .ad-body p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,0.72);max-width:520px;}
+  .ad-points{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:2px;}
+  .ad-points span{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid rgba(94,234,212,0.35);color:var(--neon-cyan);background:rgba(94,234,212,0.06);}
+  .ad-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px;}
+  .ad-cta .btn{background:var(--neon-cyan);color:#0f172a;border-color:var(--neon-cyan);}
+  .ad-cta .btn:hover{background:#fff;border-color:#fff;box-shadow:var(--glow-cyan);}
+  .ad-url{font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(255,255,255,0.6);}
+  @media (max-width:800px){
+    .ad-banner{grid-template-columns:1fr;}
+    .ad-logo-panel{padding:28px 24px;}
+    .ad-logo-panel img{max-width:170px;}
+    .ad-body{padding:28px 24px 30px;}
+    .ad-body h3{font-size:25px;}
+    .ad-tag{position:static;order:-1;}
+  }
+
   @media (max-width:980px){
     .navlinks{display:none;}
     .hero .wrap{grid-template-columns:1fr;}
@@ -443,6 +499,11 @@
     </div>
   </nav>
 </header>
+<!-- SARABAN TICKER -->
+<div class="sb-ticker" role="complementary" aria-label="Advertisement: Saraban">
+  <a class="sb-ticker-label" href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored"><img src="images/saraban-ad-logo.jpg" alt="Saraban" height="30"><em>Ad</em></a>
+  <div class="sb-track"><div class="sb-marquee"><a href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored"><b>Saraban</b>Strategic advisory &amp; school operations partner &mdash; visit www.saraban.in</a><a href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored"><b>Saraban</b>Strategic advisory &amp; school operations partner &mdash; visit www.saraban.in</a><a href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored"><b>Saraban</b>Strategic advisory &amp; school operations partner &mdash; visit www.saraban.in</a><a href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored"><b>Saraban</b>Strategic advisory &amp; school operations partner &mdash; visit www.saraban.in</a></div></div>
+</div>
 
 <main id="top">
 
@@ -740,6 +801,23 @@
           <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">Strategic advisory &amp; school operations partner</div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- SARABAN ADVERTISEMENT -->
+  <section style="background:var(--bg);padding:0 0 64px;">
+    <div class="wrap">
+      <a class="ad-banner" href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored" aria-label="Visit Saraban at saraban.in">
+        <div class="ad-logo-panel"><img src="images/saraban-ad-logo.jpg" alt="Saraban logo" width="220" height="193" loading="lazy"></div>
+        <div class="ad-body">
+          <div class="ad-tag">Advertisement</div>
+          <div class="ad-eyebrow">Our partner</div>
+          <h3>Saraban — strategic advisory &amp; school operations, done right.</h3>
+          <p>From planning to day-to-day management, Saraban supports institutions with practical advisory and operations expertise. Learn more about how they can help your school or college.</p>
+          <div class="ad-points"><span>Strategic advisory</span><span>School operations</span><span>Institution growth</span></div>
+          <div class="ad-cta"><span class="btn">Visit saraban.in &rarr;</span><span class="ad-url">www.saraban.in</span></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -1739,5 +1817,32 @@ document.querySelectorAll('.anim-fade-up').forEach(function (el) { animObs.obser
   </a>
 </div>
 
+
+<!-- SARABAN FLOATING AD -->
+<aside class="sb-float" id="sbFloat" aria-label="Advertisement: Saraban">
+  <button class="sb-float-close" id="sbClose" aria-label="Close advertisement">&times;</button>
+  <a href="https://saraban.in/" target="_blank" rel="noopener noreferrer sponsored" style="display:block;color:inherit;">
+    <div class="sb-float-logo"><img src="images/saraban-ad-logo.jpg" alt="Saraban logo"></div>
+    <div class="sb-float-body">
+      <small>Advertisement</small>
+      <h4>Strategic advisory &amp; school operations</h4>
+      <p>Practical advisory and operations support for schools and colleges.</p>
+      <span class="btn">Visit saraban.in &rarr;</span>
+    </div>
+  </a>
+</aside>
+<script>
+(function(){
+  var box=document.getElementById('sbFloat'),x=document.getElementById('sbClose');
+  if(!box||!x)return;
+  try{if(sessionStorage.getItem('sbAdClosed')==='1'){box.remove();return;}}catch(e){}
+  setTimeout(function(){box.classList.add('show');},6000);
+  x.addEventListener('click',function(){
+    box.classList.remove('show');
+    try{sessionStorage.setItem('sbAdClosed','1');}catch(e){}
+    setTimeout(function(){box.remove();},600);
+  });
+})();
+</script>
 </body>
 </html>
