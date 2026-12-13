@@ -211,27 +211,14 @@ const NEW_LISTINGS = [
   { location: 'Bharathi Vidyalaya, Tamil Nadu', demand: '₹510.50 Cr', plot: '15 Acres (Municipal Limit)', constructed: '2,25,689 Sq.Ft', classUpTo: '12th', students: '1,683 (Matric 1,233 + CBSE 450)', fee: 'Fee income ₹9.43 Cr/yr', board: 'Matric + CBSE', state: 'Tamil Nadu', extra: 'Asset Valuation ₹510.50 Cr — Land 15 Acres (Municipal Limit; Market Value ₹22–25 Cr/Acre; Guideline Value ₹7 Cr/Acre) ₹375 Cr; Buildings 2,25,689 Sq.Ft (Indoor Sports Stadium 25,441 Sq.Ft ₹6 Cr; A Block 25,441 Sq.Ft; B Block 19,419 Sq.Ft; C Block 13,842 Sq.Ft; D Block 51,630 Sq.Ft ₹68 Cr; CBSE Block 24,597 Sq.Ft; Kids Block 30,972 Sq.Ft; Hostel Block 34,310 Sq.Ft); Furniture ₹0.50 Cr; Fans & Lights ₹0.20 Cr; Generator (1.25 KV & 85 KV) ₹0.10 Cr; Vehicles 38 Nos ₹3.20 Cr; Projectors 20 Nos ₹0.20 Cr; AC 25 Nos ₹0.10 Cr; Sports Equipment ₹1 Cr; Lab Equipment ₹1 Cr; Kitchen Equipment & Vessels ₹1 Cr; Hostel Cot & Bed ₹0.50 Cr; Skating Ground ₹0.50 Cr; Basketball Ground ₹0.50 Cr; Kids Modern Playground ₹0.60 Cr; Sewage Plant ₹0.70 Cr; Cycle Stand ₹0.20 Cr; Vehicle Shed ₹0.20 Cr; Store Room ₹0.25 Cr; Waste Godown ₹0.30 Cr; Generator Shed ₹0.15 Cr; Interior Work ₹0.30 Cr; Goodwill ₹50 Cr; Total ₹510.50 Cr; Bharathi Vidyalaya Matric Hr. Sec. School + Bharathi Vidyalaya CBSE School; Total Income ₹11.14 Cr/yr (Fees ₹9.43 Cr + Vans ₹1.20 Cr + Hostel ₹0.50 Cr); Total Expenses ₹5 Cr; Net Profit ₹6.14 Cr/yr; Hostel 50 students; Exact district on request' }
 ];
 
+// Seeds the curated listings into an empty database only. It must never touch
+// existing records, otherwise every restart undoes the admin's edits and deletes.
 async function seedNewListings() {
-  if (!NEW_LISTINGS.length) return;
+  if (await Listing.estimatedDocumentCount()) return;
   const admin = await User.findOne({ role: 'admin' });
   if (!admin) return;
-  const keys = ['location', 'demand', 'plot', 'constructed', 'classUpTo', 'students', 'fee', 'board', 'state', 'established', 'bankLoan', 'extra'];
-  let added = 0;
-  let updated = 0;
-  for (const item of NEW_LISTINGS) {
-    const existing = await Listing.findOne({ location: item.location });
-    if (existing) {
-      const changed = keys.some((k) => existing[k] !== item[k]);
-      if (changed) {
-        await Listing.updateOne({ _id: existing._id }, { $set: { ...item, createdBy: existing.createdBy || admin._id } });
-        updated++;
-      }
-    } else {
-      await Listing.create({ ...item, createdBy: admin._id });
-      added++;
-    }
-  }
-  if (added || updated) console.log(`Seeded ${added} new and updated ${updated} curated listing(s) into the database.`);
+  await Listing.insertMany(NEW_LISTINGS.map((item) => ({ ...item, createdBy: admin._id })));
+  console.log(`Seeded ${NEW_LISTINGS.length} curated listing(s) into an empty database.`);
 }
 
 async function startServer() {
